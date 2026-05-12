@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulasi GUI Interaktif - Media Pembelajaran Sistem Komputer untuk memahami Graphical User Interface">
+    <title>Simulasi GUI - Media Pembelajaran Sistem Komputer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing / Intro Overlay -->
+    <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-icon">🖥️</div>
+            <h1>Simulasi GUI</h1>
+            <p class="intro-subtitle">Graphical User Interface</p>
+            <p class="intro-desc">Pelajari komponen-komponen antarmuka grafis pada sistem komputer melalui simulasi desktop interaktif.</p>
+            <div class="intro-features">
+                <div class="intro-feature"><span>🖱️</span> Klik & Interaksi</div>
+                <div class="intro-feature"><span>📂</span> Jelajahi Jendela</div>
+                <div class="intro-feature"><span>📝</span> Pelajari Komponen</div>
+            </div>
+            <button id="btn-start" class="btn-start" onclick="startSimulation()">Mulai Simulasi →</button>
+        </div>
+    </div>
+
+    <!-- Device Mode Tab Bar -->
+    <div id="mode-tabs" class="mode-tabs hidden">
+        <button class="mode-tab active" id="tab-desktop" onclick="switchMode('desktop')">
+            <span>🖥️</span> GUI Desktop
+        </button>
+        <button class="mode-tab" id="tab-smartwatch" onclick="switchMode('smartwatch')">
+            <span>⌚</span> GUI Smartwatch
+        </button>
+    </div>
+
+    <!-- Info Panel (sidebar kanan) -->
+    <div id="info-panel" class="info-panel hidden">
+        <div class="info-header">
+            <span class="info-icon">💡</span>
+            <h3>Informasi Komponen</h3>
+            <button class="info-close" onclick="closeInfoPanel()">✕</button>
+        </div>
+        <div id="info-body" class="info-body">
+            <p class="info-placeholder">Klik pada komponen GUI untuk melihat penjelasannya di sini.</p>
+        </div>
+    </div>
+
+    <!-- Desktop Environment -->
+    <div id="desktop" class="desktop hidden">
+        <!-- Desktop Background -->
+        <div class="desktop-bg"></div>
+
+        <!-- Desktop Icons -->
+        <div class="desktop-icons">
+            <div class="desktop-icon" ondblclick="openWindow('explorer')" onclick="showInfo('icon')">
+                <div class="icon-img">📁</div>
+                <span>File Explorer</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('notepad')" onclick="showInfo('icon')">
+                <div class="icon-img">📝</div>
+                <span>Notepad</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('settings')" onclick="showInfo('icon')">
+                <div class="icon-img">⚙️</div>
+                <span>Pengaturan</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('calculator')" onclick="showInfo('icon')">
+                <div class="icon-img">🧮</div>
+                <span>Kalkulator</span>
+            </div>
+            <div class="desktop-icon" ondblclick="openWindow('learn')" onclick="showInfo('icon')">
+                <div class="icon-img">📚</div>
+                <span>Materi GUI</span>
+            </div>
+        </div>
+
+        <!-- Window: File Explorer -->
+        <div id="win-explorer" class="window hidden" style="top:60px;left:80px;width:560px;height:400px;">
+            <div class="window-titlebar" onmousedown="startDrag(event,'win-explorer')" onclick="showInfo('titlebar')">
+                <span class="win-title">📁 File Explorer</span>
+                <div class="win-controls">
+                    <button class="win-btn minimize" onclick="minimizeWindow('win-explorer');showInfo('minimize')" title="Minimize">─</button>
+                    <button class="win-btn maximize" onclick="maximizeWindow('win-explorer');showInfo('maximize')" title="Maximize">□</button>
+                    <button class="win-btn close" onclick="closeWindow('win-explorer');showInfo('close')" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="window-toolbar" onclick="showInfo('toolbar')">
+                <button class="toolbar-btn" onclick="showInfo('button')">← Kembali</button>
+                <button class="toolbar-btn" onclick="showInfo('button')">→ Maju</button>
+                <div class="address-bar" onclick="showInfo('textbox')">
+                    <span>📁</span> C:\Users\Siswa\Documents
+                </div>
+            </div>
+            <div class="window-sidebar" onclick="showInfo('sidebar')">
+                <div class="sidebar-item active">🏠 Beranda</div>
+                <div class="sidebar-item">📄 Dokumen</div>
+                <div class="sidebar-item">🖼️ Gambar</div>
+                <div class="sidebar-item">🎵 Musik</div>
+                <div class="sidebar-item">📥 Unduhan</div>
+            </div>
+            <div class="window-content explorer-content">
+                <div class="file-item" onclick="showInfo('icon')"><div class="file-icon">📁</div><span>Tugas Sekolah</span></div>
+                <div class="file-item" onclick="showInfo('icon')"><div class="file-icon">📁</div><span>Foto</span></div>
+                <div class="file-item" onclick="showInfo('icon')"><div class="file-icon">📄</div><span>Catatan.txt</span></div>
+                <div class="file-item" onclick="showInfo('icon')"><div class="file-icon">📊</div><span>Data.xlsx</span></div>
+                <div class="file-item" onclick="showInfo('icon')"><div class="file-icon">🎨</div><span>Desain.psd</span></div>
+                <div class="file-item" onclick="showInfo('icon')"><div class="file-icon">📄</div><span>Laporan.docx</span></div>
+            </div>
+        </div>
+
+        <!-- Window: Notepad -->
+        <div id="win-notepad" class="window hidden" style="top:100px;left:200px;width:480px;height:380px;">
+            <div class="window-titlebar" onmousedown="startDrag(event,'win-notepad')" onclick="showInfo('titlebar')">
+                <span class="win-title">📝 Notepad</span>
+                <div class="win-controls">
+                    <button class="win-btn minimize" onclick="minimizeWindow('win-notepad')">─</button>
+                    <button class="win-btn maximize" onclick="maximizeWindow('win-notepad')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('win-notepad')">✕</button>
+                </div>
+            </div>
+            <div class="window-menubar" onclick="showInfo('menubar')">
+                <div class="menu-item" onclick="toggleSubmenu(event, 'notepad-file-menu')">File</div>
+                <div class="menu-item" onclick="toggleSubmenu(event, 'notepad-edit-menu')">Edit</div>
+                <div class="menu-item">Format</div>
+                <div class="menu-item">View</div>
+                <div class="menu-item">Help</div>
+            </div>
+            <!-- Submenu File -->
+            <div id="notepad-file-menu" class="submenu hidden">
+                <div class="submenu-item" onclick="showInfo('menuitem')">📄 New &nbsp;&nbsp;&nbsp;&nbsp; Ctrl+N</div>
+                <div class="submenu-item" onclick="showInfo('menuitem')">📂 Open &nbsp;&nbsp;&nbsp; Ctrl+O</div>
+                <div class="submenu-item" onclick="showInfo('menuitem')">💾 Save &nbsp;&nbsp;&nbsp; Ctrl+S</div>
+                <div class="submenu-divider"></div>
+                <div class="submenu-item" onclick="showInfo('menuitem')">🚪 Exit</div>
+            </div>
+            <!-- Submenu Edit -->
+            <div id="notepad-edit-menu" class="submenu hidden">
+                <div class="submenu-item" onclick="showInfo('menuitem')">↩️ Undo &nbsp;&nbsp;&nbsp; Ctrl+Z</div>
+                <div class="submenu-item" onclick="showInfo('menuitem')">📋 Copy &nbsp;&nbsp;&nbsp; Ctrl+C</div>
+                <div class="submenu-item" onclick="showInfo('menuitem')">📌 Paste &nbsp;&nbsp;&nbsp; Ctrl+V</div>
+            </div>
+            <div class="window-content notepad-content">
+                <textarea class="notepad-area" onclick="showInfo('textarea')" placeholder="Ketik teks di sini untuk mencoba komponen Textarea...&#10;&#10;Textarea adalah area input teks multi-baris pada GUI."></textarea>
+            </div>
+        </div>
+
+        <!-- Window: Settings -->
+        <div id="win-settings" class="window hidden" style="top:80px;left:150px;width:520px;height:440px;">
+            <div class="window-titlebar" onmousedown="startDrag(event,'win-settings')" onclick="showInfo('titlebar')">
+                <span class="win-title">⚙️ Pengaturan</span>
+                <div class="win-controls">
+                    <button class="win-btn minimize" onclick="minimizeWindow('win-settings')">─</button>
+                    <button class="win-btn maximize" onclick="maximizeWindow('win-settings')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('win-settings')">✕</button>
+                </div>
+            </div>
+            <div class="window-content settings-content">
+                <h3 class="settings-title">Pengaturan Tampilan</h3>
+                <div class="setting-group">
+                    <label class="setting-label" onclick="showInfo('label')">Nama Pengguna</label>
+                    <input type="text" class="setting-input" value="Siswa" onclick="showInfo('textbox')" placeholder="Masukkan nama">
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" onclick="showInfo('label')">Tema Warna</label>
+                    <select class="setting-select" onclick="showInfo('dropdown')">
+                        <option>Biru Gelap</option>
+                        <option>Ungu</option>
+                        <option>Hijau</option>
+                        <option>Merah</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" onclick="showInfo('label')">Kecerahan</label>
+                    <input type="range" class="setting-range" min="0" max="100" value="75" onclick="showInfo('slider')">
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Opsi Tampilan</label>
+                    <div class="checkbox-group" onclick="showInfo('checkbox')">
+                        <label class="custom-checkbox"><input type="checkbox" checked><span class="checkmark"></span> Tampilkan Icon Desktop</label>
+                        <label class="custom-checkbox"><input type="checkbox" checked><span class="checkmark"></span> Animasi Transisi</label>
+                        <label class="custom-checkbox"><input type="checkbox"><span class="checkmark"></span> Mode Gelap</label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Ukuran Font</label>
+                    <div class="radio-group" onclick="showInfo('radio')">
+                        <label class="custom-radio"><input type="radio" name="font" value="kecil"><span class="radiomark"></span> Kecil</label>
+                        <label class="custom-radio"><input type="radio" name="font" value="sedang" checked><span class="radiomark"></span> Sedang</label>
+                        <label class="custom-radio"><input type="radio" name="font" value="besar"><span class="radiomark"></span> Besar</label>
+                    </div>
+                </div>
+                <div class="setting-actions">
+                    <button class="btn-primary" onclick="showInfo('button')">💾 Simpan</button>
+                    <button class="btn-secondary" onclick="showInfo('button')">Batal</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window: Calculator -->
+        <div id="win-calculator" class="window hidden" style="top:90px;left:300px;width:280px;height:400px;">
+            <div class="window-titlebar" onmousedown="startDrag(event,'win-calculator')" onclick="showInfo('titlebar')">
+                <span class="win-title">🧮 Kalkulator</span>
+                <div class="win-controls">
+                    <button class="win-btn minimize" onclick="minimizeWindow('win-calculator')">─</button>
+                    <button class="win-btn maximize" onclick="maximizeWindow('win-calculator')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('win-calculator')">✕</button>
+                </div>
+            </div>
+            <div class="window-content calc-content">
+                <div class="calc-display" id="calc-display" onclick="showInfo('textbox')">0</div>
+                <div class="calc-grid">
+                    <button class="calc-btn func" onclick="calcClear();showInfo('button')">C</button>
+                    <button class="calc-btn func" onclick="calcInput('(');showInfo('button')">(</button>
+                    <button class="calc-btn func" onclick="calcInput(')');showInfo('button')">)</button>
+                    <button class="calc-btn op" onclick="calcInput('÷');showInfo('button')">÷</button>
+                    <button class="calc-btn" onclick="calcInput('7');showInfo('button')">7</button>
+                    <button class="calc-btn" onclick="calcInput('8');showInfo('button')">8</button>
+                    <button class="calc-btn" onclick="calcInput('9');showInfo('button')">9</button>
+                    <button class="calc-btn op" onclick="calcInput('×');showInfo('button')">×</button>
+                    <button class="calc-btn" onclick="calcInput('4');showInfo('button')">4</button>
+                    <button class="calc-btn" onclick="calcInput('5');showInfo('button')">5</button>
+                    <button class="calc-btn" onclick="calcInput('6');showInfo('button')">6</button>
+                    <button class="calc-btn op" onclick="calcInput('-');showInfo('button')">−</button>
+                    <button class="calc-btn" onclick="calcInput('1');showInfo('button')">1</button>
+                    <button class="calc-btn" onclick="calcInput('2');showInfo('button')">2</button>
+                    <button class="calc-btn" onclick="calcInput('3');showInfo('button')">3</button>
+                    <button class="calc-btn op" onclick="calcInput('+');showInfo('button')">+</button>
+                    <button class="calc-btn zero" onclick="calcInput('0');showInfo('button')">0</button>
+                    <button class="calc-btn" onclick="calcInput('.');showInfo('button')">.</button>
+                    <button class="calc-btn equal" onclick="calcEqual();showInfo('button')">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Window: Materi GUI -->
+        <div id="win-learn" class="window hidden" style="top:50px;left:120px;width:580px;height:450px;">
+            <div class="window-titlebar" onmousedown="startDrag(event,'win-learn')" onclick="showInfo('titlebar')">
+                <span class="win-title">📚 Materi GUI</span>
+                <div class="win-controls">
+                    <button class="win-btn minimize" onclick="minimizeWindow('win-learn')">─</button>
+                    <button class="win-btn maximize" onclick="maximizeWindow('win-learn')">□</button>
+                    <button class="win-btn close" onclick="closeWindow('win-learn')">✕</button>
+                </div>
+            </div>
+            <div class="window-content learn-content">
+                <div class="learn-tabs" onclick="showInfo('tab')">
+                    <button class="tab-btn active" onclick="switchTab(this,'tab-pengertian')">Pengertian</button>
+                    <button class="tab-btn" onclick="switchTab(this,'tab-komponen')">Komponen</button>
+                    <button class="tab-btn" onclick="switchTab(this,'tab-sejarah')">Sejarah</button>
+                    <button class="tab-btn" onclick="switchTab(this,'tab-kuis')">Kuis</button>
+                </div>
+                <div id="tab-pengertian" class="tab-content active">
+                    <h3>Apa itu GUI?</h3>
+                    <p><strong>GUI (Graphical User Interface)</strong> adalah antarmuka pengguna yang menggunakan elemen grafis seperti ikon, tombol, jendela, dan menu untuk memungkinkan pengguna berinteraksi dengan perangkat elektronik.</p>
+                    <div class="learn-highlight">
+                        <strong>🔑 Poin Penting:</strong>
+                        <ul>
+                            <li>GUI memungkinkan interaksi visual dengan komputer</li>
+                            <li>Pengguna tidak perlu mengetik perintah teks (seperti CLI)</li>
+                            <li>Menggunakan metafora visual (folder = tempat penyimpanan)</li>
+                            <li>Contoh: Windows, macOS, Linux Desktop, Android</li>
+                        </ul>
+                    </div>
+                    <p>Bandingkan dengan <strong>CLI (Command Line Interface)</strong> yang mengharuskan pengguna mengetik perintah teks. GUI jauh lebih mudah dipelajari dan digunakan oleh pengguna awam.</p>
+                </div>
+                <div id="tab-komponen" class="tab-content">
+                    <h3>Komponen-komponen GUI</h3>
+                    <div class="component-list">
+                        <div class="comp-item"><span class="comp-icon">🪟</span><strong>Window (Jendela)</strong> — Area kerja untuk aplikasi</div>
+                        <div class="comp-item"><span class="comp-icon">🔘</span><strong>Button (Tombol)</strong> — Elemen yang bisa diklik untuk aksi</div>
+                        <div class="comp-item"><span class="comp-icon">📋</span><strong>Menu</strong> — Daftar pilihan/perintah</div>
+                        <div class="comp-item"><span class="comp-icon">📝</span><strong>Text Box</strong> — Tempat input teks</div>
+                        <div class="comp-item"><span class="comp-icon">☑️</span><strong>Checkbox</strong> — Pilihan yang bisa dicentang</div>
+                        <div class="comp-item"><span class="comp-icon">🔵</span><strong>Radio Button</strong> — Pilihan tunggal dari grup</div>
+                        <div class="comp-item"><span class="comp-icon">📁</span><strong>Icon</strong> — Simbol grafis untuk file/program</div>
+                        <div class="comp-item"><span class="comp-icon">🎚️</span><strong>Slider</strong> — Pengatur nilai dengan geser</div>
+                        <div class="comp-item"><span class="comp-icon">📑</span><strong>Tab</strong> — Navigasi antar konten</div>
+                        <div class="comp-item"><span class="comp-icon">▼</span><strong>Dropdown</strong> — Daftar pilihan tersembunyi</div>
+                    </div>
+                    <p class="learn-tip">💡 <em>Coba klik komponen-komponen di simulasi ini untuk melihat penjelasan detailnya!</em></p>
+                </div>
+                <div id="tab-sejarah" class="tab-content">
+                    <h3>Sejarah Singkat GUI</h3>
+                    <div class="timeline">
+                        <div class="timeline-item"><div class="timeline-year">1973</div><div class="timeline-text"><strong>Xerox Alto</strong> — Komputer pertama dengan GUI, dikembangkan di Xerox PARC</div></div>
+                        <div class="timeline-item"><div class="timeline-year">1984</div><div class="timeline-text"><strong>Apple Macintosh</strong> — Komputer komersial pertama yang sukses dengan GUI</div></div>
+                        <div class="timeline-item"><div class="timeline-year">1985</div><div class="timeline-text"><strong>Windows 1.0</strong> — Microsoft merilis sistem operasi GUI pertamanya</div></div>
+                        <div class="timeline-item"><div class="timeline-year">1995</div><div class="timeline-text"><strong>Windows 95</strong> — Memperkenalkan Start Menu dan Taskbar</div></div>
+                        <div class="timeline-item"><div class="timeline-year">2007</div><div class="timeline-text"><strong>iPhone</strong> — Revolusi GUI sentuh (Touch GUI)</div></div>
+                        <div class="timeline-item"><div class="timeline-year">Kini</div><div class="timeline-text"><strong>Modern GUI</strong> — Flat design, material design, gesture-based</div></div>
+                    </div>
+                </div>
+                <div id="tab-kuis" class="tab-content">
+                    <h3>Kuis Singkat</h3>
+                    <div id="quiz-area">
+                        <div class="quiz-question" id="q1">
+                            <p><strong>1.</strong> Apa kepanjangan dari GUI?</p>
+                            <label class="quiz-option"><input type="radio" name="q1" value="a"> General User Interaction</label>
+                            <label class="quiz-option"><input type="radio" name="q1" value="b"> Graphical User Interface</label>
+                            <label class="quiz-option"><input type="radio" name="q1" value="c"> Global Utility Integration</label>
+                        </div>
+                        <div class="quiz-question" id="q2">
+                            <p><strong>2.</strong> Komponen GUI yang digunakan untuk memilih satu opsi dari beberapa pilihan adalah...</p>
+                            <label class="quiz-option"><input type="radio" name="q2" value="a"> Checkbox</label>
+                            <label class="quiz-option"><input type="radio" name="q2" value="b"> Text Box</label>
+                            <label class="quiz-option"><input type="radio" name="q2" value="c"> Radio Button</label>
+                        </div>
+                        <div class="quiz-question" id="q3">
+                            <p><strong>3.</strong> Komputer pertama dengan GUI adalah...</p>
+                            <label class="quiz-option"><input type="radio" name="q3" value="a"> Apple Macintosh</label>
+                            <label class="quiz-option"><input type="radio" name="q3" value="b"> Xerox Alto</label>
+                            <label class="quiz-option"><input type="radio" name="q3" value="c"> Windows 1.0</label>
+                        </div>
+                        <button class="btn-primary" onclick="checkQuiz()">Periksa Jawaban</button>
+                        <div id="quiz-result" class="quiz-result hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Context Menu -->
+        <div id="context-menu" class="context-menu hidden">
+            <div class="ctx-item" onclick="showInfo('contextmenu')">👁️ Lihat</div>
+            <div class="ctx-item" onclick="showInfo('contextmenu')">🔄 Refresh</div>
+            <div class="ctx-divider"></div>
+            <div class="ctx-item" onclick="showInfo('contextmenu')">📋 Paste</div>
+            <div class="ctx-item" onclick="openWindow('settings');hideContextMenu()">⚙️ Pengaturan</div>
+            <div class="ctx-item" onclick="openWindow('learn');hideContextMenu()">📚 Materi GUI</div>
+        </div>
+
+        <!-- Taskbar -->
+        <div class="taskbar" onclick="showInfo('taskbar')">
+            <button class="start-btn" id="start-btn" onclick="toggleStartMenu(event);showInfo('startmenu')">
+                <span class="start-icon">⊞</span> Mulai
+            </button>
+            <div class="taskbar-apps" id="taskbar-apps"></div>
+            <div class="taskbar-tray" onclick="showInfo('systemtray')">
+                <span class="tray-icon">🔊</span>
+                <span class="tray-icon">🌐</span>
+                <span class="tray-icon">🔋</span>
+                <span class="tray-clock" id="tray-clock">00:00</span>
+            </div>
+        </div>
+
+        <!-- Start Menu -->
+        <div id="start-menu" class="start-menu hidden">
+            <div class="start-header">
+                <div class="start-avatar">👤</div>
+                <span>Siswa</span>
+            </div>
+            <div class="start-items">
+                <div class="start-item" onclick="openWindow('explorer');hideStartMenu()">📁 File Explorer</div>
+                <div class="start-item" onclick="openWindow('notepad');hideStartMenu()">📝 Notepad</div>
+                <div class="start-item" onclick="openWindow('settings');hideStartMenu()">⚙️ Pengaturan</div>
+                <div class="start-item" onclick="openWindow('calculator');hideStartMenu()">🧮 Kalkulator</div>
+                <div class="start-item" onclick="openWindow('learn');hideStartMenu()">📚 Materi GUI</div>
+            </div>
+            <div class="start-footer">
+                <div class="start-item" onclick="showInfo('startmenu')">🔌 Matikan</div>
+            </div>
+        </div>
+
+        <!-- Info Toggle Button -->
+        <button id="info-toggle" class="info-toggle" onclick="toggleInfoPanel()">💡</button>
+    </div>
+
+    <!-- Smartwatch Environment -->
+    <div id="smartwatch" class="smartwatch-env hidden">
+        <div class="smartwatch-bg"></div>
+        <div class="sw-container">
+            <!-- Watch Body -->
+            <div class="watch-body">
+                <div class="watch-crown" onclick="showInfo('sw-crown')"></div>
+                <div class="watch-btn-side" onclick="showInfo('sw-sidebutton')"></div>
+                <div class="watch-screen">
+                    <!-- Watch Face (Home) -->
+                    <div id="sw-screen-home" class="sw-screen active">
+                        <div class="sw-statusbar" onclick="showInfo('sw-statusbar')">
+                            <span>🔋</span>
+                            <span class="sw-time-small" id="sw-time-small">17:45</span>
+                            <span>📶</span>
+                        </div>
+                        <div class="sw-watchface" onclick="showInfo('sw-watchface')">
+                            <div class="sw-time" id="sw-time">17:45</div>
+                            <div class="sw-date" id="sw-date">Sel, 12 Mei</div>
+                        </div>
+                        <div class="sw-complications">
+                            <div class="sw-complication" onclick="swNavigate('fitness');showInfo('sw-widget')">
+                                <span>❤️</span>
+                                <small>82 bpm</small>
+                            </div>
+                            <div class="sw-complication" onclick="swNavigate('weather');showInfo('sw-widget')">
+                                <span>🌤️</span>
+                                <small>28°C</small>
+                            </div>
+                            <div class="sw-complication" onclick="swNavigate('fitness');showInfo('sw-widget')">
+                                <span>👣</span>
+                                <small>4,280</small>
+                            </div>
+                        </div>
+                        <div class="sw-hint">Swipe atau klik navigasi di bawah ↓</div>
+                    </div>
+
+                    <!-- App Grid -->
+                    <div id="sw-screen-apps" class="sw-screen">
+                        <div class="sw-header" onclick="showInfo('sw-statusbar')">
+                            <button class="sw-back" onclick="swNavigate('home')">←</button>
+                            <span>Aplikasi</span>
+                        </div>
+                        <div class="sw-app-grid">
+                            <div class="sw-app-icon" onclick="swNavigate('fitness');showInfo('sw-appicon')">
+                                <div class="sw-app-circle" style="background:rgba(239,68,68,0.25)">❤️</div>
+                                <small>Fitness</small>
+                            </div>
+                            <div class="sw-app-icon" onclick="swNavigate('weather');showInfo('sw-appicon')">
+                                <div class="sw-app-circle" style="background:rgba(59,130,246,0.25)">🌤️</div>
+                                <small>Cuaca</small>
+                            </div>
+                            <div class="sw-app-icon" onclick="swNavigate('notif');showInfo('sw-appicon')">
+                                <div class="sw-app-circle" style="background:rgba(168,85,247,0.25)">🔔</div>
+                                <small>Notifikasi</small>
+                            </div>
+                            <div class="sw-app-icon" onclick="swNavigate('settings');showInfo('sw-appicon')">
+                                <div class="sw-app-circle" style="background:rgba(107,114,128,0.3)">⚙️</div>
+                                <small>Setelan</small>
+                            </div>
+                            <div class="sw-app-icon" onclick="showInfo('sw-appicon')">
+                                <div class="sw-app-circle" style="background:rgba(16,185,129,0.25)">⏱️</div>
+                                <small>Timer</small>
+                            </div>
+                            <div class="sw-app-icon" onclick="showInfo('sw-appicon')">
+                                <div class="sw-app-circle" style="background:rgba(245,158,11,0.25)">🎵</div>
+                                <small>Musik</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fitness Screen -->
+                    <div id="sw-screen-fitness" class="sw-screen">
+                        <div class="sw-header">
+                            <button class="sw-back" onclick="swNavigate('home')">←</button>
+                            <span>Fitness</span>
+                        </div>
+                        <div class="sw-fitness">
+                            <div class="sw-ring-container" onclick="showInfo('sw-progressring')">
+                                <svg class="sw-ring" viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="52" stroke="rgba(239,68,68,0.2)" stroke-width="8" fill="none"/>
+                                    <circle cx="60" cy="60" r="52" stroke="#ef4444" stroke-width="8" fill="none" stroke-dasharray="326" stroke-dashoffset="98" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                                    <circle cx="60" cy="60" r="42" stroke="rgba(34,197,94,0.2)" stroke-width="8" fill="none"/>
+                                    <circle cx="60" cy="60" r="42" stroke="#22c55e" stroke-width="8" fill="none" stroke-dasharray="264" stroke-dashoffset="132" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                                    <circle cx="60" cy="60" r="32" stroke="rgba(59,130,246,0.2)" stroke-width="8" fill="none"/>
+                                    <circle cx="60" cy="60" r="32" stroke="#3b82f6" stroke-width="8" fill="none" stroke-dasharray="201" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+                                </svg>
+                                <div class="sw-ring-label">🔥 420<br><small>kal</small></div>
+                            </div>
+                            <div class="sw-fitness-stats">
+                                <div class="sw-stat" onclick="showInfo('sw-widget')"><span style="color:#ef4444">🔴</span> Gerak: 420/500 kal</div>
+                                <div class="sw-stat" onclick="showInfo('sw-widget')"><span style="color:#22c55e">🟢</span> Latihan: 15/30 min</div>
+                                <div class="sw-stat" onclick="showInfo('sw-widget')"><span style="color:#3b82f6">🔵</span> Berdiri: 8/12 jam</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Screen -->
+                    <div id="sw-screen-weather" class="sw-screen">
+                        <div class="sw-header">
+                            <button class="sw-back" onclick="swNavigate('home')">←</button>
+                            <span>Cuaca</span>
+                        </div>
+                        <div class="sw-weather">
+                            <div class="sw-weather-main" onclick="showInfo('sw-widget')">
+                                <div class="sw-weather-icon">🌤️</div>
+                                <div class="sw-weather-temp">28°C</div>
+                                <div class="sw-weather-desc">Cerah Berawan</div>
+                            </div>
+                            <div class="sw-weather-details">
+                                <div class="sw-weather-detail" onclick="showInfo('sw-widget')">💧 65%</div>
+                                <div class="sw-weather-detail" onclick="showInfo('sw-widget')">💨 12 km/h</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Notifications -->
+                    <div id="sw-screen-notif" class="sw-screen">
+                        <div class="sw-header">
+                            <button class="sw-back" onclick="swNavigate('home')">←</button>
+                            <span>Notifikasi</span>
+                        </div>
+                        <div class="sw-notif-list">
+                            <div class="sw-notif-item" onclick="showInfo('sw-notification')">
+                                <div class="sw-notif-icon" style="background:rgba(59,130,246,0.2)">💬</div>
+                                <div class="sw-notif-text">
+                                    <strong>WhatsApp</strong>
+                                    <small>Budi: Halo, sudah sampai?</small>
+                                </div>
+                            </div>
+                            <div class="sw-notif-item" onclick="showInfo('sw-notification')">
+                                <div class="sw-notif-icon" style="background:rgba(239,68,68,0.2)">📧</div>
+                                <div class="sw-notif-text">
+                                    <strong>Gmail</strong>
+                                    <small>Tugas baru dari guru...</small>
+                                </div>
+                            </div>
+                            <div class="sw-notif-item" onclick="showInfo('sw-notification')">
+                                <div class="sw-notif-icon" style="background:rgba(34,197,94,0.2)">🏃</div>
+                                <div class="sw-notif-text">
+                                    <strong>Fitness</strong>
+                                    <small>Waktunya berdiri!</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Settings -->
+                    <div id="sw-screen-settings" class="sw-screen">
+                        <div class="sw-header">
+                            <button class="sw-back" onclick="swNavigate('home')">←</button>
+                            <span>Setelan</span>
+                        </div>
+                        <div class="sw-settings-list">
+                            <div class="sw-setting-item" onclick="showInfo('sw-toggle')">
+                                <span>📶 Wi-Fi</span>
+                                <div class="sw-toggle on" onclick="this.classList.toggle('on');event.stopPropagation();showInfo('sw-toggle')"><div class="sw-toggle-knob"></div></div>
+                            </div>
+                            <div class="sw-setting-item" onclick="showInfo('sw-toggle')">
+                                <span>📱 Bluetooth</span>
+                                <div class="sw-toggle on" onclick="this.classList.toggle('on');event.stopPropagation();showInfo('sw-toggle')"><div class="sw-toggle-knob"></div></div>
+                            </div>
+                            <div class="sw-setting-item" onclick="showInfo('sw-slider')">
+                                <span>🔆 Kecerahan</span>
+                                <input type="range" class="sw-range" min="0" max="100" value="70">
+                            </div>
+                            <div class="sw-setting-item" onclick="showInfo('sw-toggle')">
+                                <span>🌙 Mode Tidur</span>
+                                <div class="sw-toggle" onclick="this.classList.toggle('on');event.stopPropagation();showInfo('sw-toggle')"><div class="sw-toggle-knob"></div></div>
+                            </div>
+                            <div class="sw-setting-item" onclick="showInfo('sw-listitem')">
+                                <span>🎨 Tampilan Jam</span>
+                                <span class="sw-chevron">›</span>
+                            </div>
+                            <div class="sw-setting-item" onclick="showInfo('sw-listitem')">
+                                <span>ℹ️ Tentang</span>
+                                <span class="sw-chevron">›</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Watch Navigation (outside watch body) -->
+            <div class="sw-nav">
+                <button class="sw-nav-btn" onclick="swNavigate('home');showInfo('sw-navbutton')" title="Home">🏠</button>
+                <button class="sw-nav-btn" onclick="swNavigate('apps');showInfo('sw-navbutton')" title="Aplikasi">⊞</button>
+                <button class="sw-nav-btn" onclick="swNavigate('notif');showInfo('sw-navbutton')" title="Notifikasi">🔔</button>
+            </div>
+
+            <!-- Watch Label -->
+            <div class="sw-label">
+                <p>⌚ Simulasi GUI Smartwatch</p>
+                <small>Klik komponen pada smartwatch untuk melihat penjelasannya</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
